@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock-In | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/forms.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1>Stock-In Management</h1>
+            <p>Move QC-approved GRN quantities into warehouse bins or log direct stock additions.</p>
+          </div>
+          <button class="btn btn-primary" id="addSinBtn"><i class="bi bi-box-arrow-in-down me-1"></i> Direct Stock-In</button>
+        </div>
+
+        <div class="erp-card mb-4">
+          <div class="erp-card-header">
+            <h3 class="erp-card-title"><i class="bi bi-shield-check text-success me-2"></i>QC-Approved GRNs Ready for Stock-In</h3>
+          </div>
+          <div class="erp-card-body" id="sinReadyGrns"></div>
+        </div>
+
+        <div class="erp-card">
+          <div class="table-toolbar">
+            <div class="table-search-wrap">
+              <i class="bi bi-search"></i>
+              <input type="text" id="sinSearch" class="form-control" placeholder="Search Stock-In ID, GRN, material..." />
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Stock-In ID</th>
+                  <th>Source / Reference</th>
+                  <th>Material</th>
+                  <th>Added Qty</th>
+                  <th>Warehouse &amp; Bin</th>
+                  <th>Handled By</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="sinTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="sinCountLabel">Loading...</span>
+            <span>Inventory Inward Ledger</span>
+          </div>
+        </div>
+      </main>
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="stockInModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="stockInForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title">Direct Stock-In Entry</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Source Type</label>
+              <select class="form-select" id="sinSourceInput">
+                <option value="Opening Stock">Opening Stock</option>
+                <option value="Return">Department Return</option>
+                <option value="Adjustment">Inventory Adjustment</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Reference No.</label>
+              <input type="text" class="form-control" id="sinRefInput" placeholder="Optional" />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Material <span class="required-star">*</span></label>
+              <select class="form-select" id="sinMatInput" required></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Quantity <span class="required-star">*</span></label>
+              <input type="number" class="form-control" id="sinQtyInput" min="1" required />
+            </div>
+            <div class="col-md-5">
+              <label class="form-label">Warehouse</label>
+              <select class="form-select" id="sinWhInput"></select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Bin</label>
+              <input type="text" class="form-control" id="sinBinInput" placeholder="A-01" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Post Stock-In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/inventory.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'Stock-In',
+        breadcrumb: 'MTL IMS / Warehouse / Stock-In',
+        module: 'stock-in'
+      });
+      if (hasAccess) window.MTLInventory.initStockIn();
+    })();
+  </script>
+</body>
+</html>

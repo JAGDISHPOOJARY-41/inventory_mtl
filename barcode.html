@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barcode Management | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/forms.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+      <main class="page-body">
+        <div class="page-header no-print">
+          <div>
+            <h1>Barcode Management &amp; Labels</h1>
+            <p>Generate printable material barcode labels and test warehouse barcode scanning lookups.</p>
+          </div>
+          <button class="btn btn-primary" onclick="window.print()"><i class="bi bi-printer me-1"></i> Print Labels</button>
+        </div>
+
+        <div class="erp-card mb-4 no-print">
+          <div class="erp-card-header">
+            <h3 class="erp-card-title"><i class="bi bi-upc-scan text-primary me-2"></i>Barcode Scanner Lookup Simulator</h3>
+          </div>
+          <div class="erp-card-body">
+            <form id="barcodeScanForm" class="row g-2 align-items-center mb-2">
+              <div class="col-md-5">
+                <input type="text" id="barcodeScanInput" class="form-control" placeholder="Enter barcode (e.g. 890101000101) or SKU (MTL-PAP-001)" required />
+              </div>
+              <div class="col-auto">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1"></i> Lookup Material</button>
+              </div>
+            </form>
+            <div id="barcodeScanResult"></div>
+          </div>
+        </div>
+
+        <div class="erp-card p-3 mb-4 no-print">
+          <div class="table-search-wrap" style="max-width:420px;">
+            <i class="bi bi-search"></i>
+            <input type="text" id="barcodeSearch" class="form-control" placeholder="Filter labels by SKU, material name, barcode..." />
+          </div>
+        </div>
+
+        <div class="row g-3" id="barcodeGrid"></div>
+      </main>
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/warehouse.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'Barcode Management',
+        breadcrumb: 'MTL IMS / Warehouse / Barcodes',
+        module: 'barcode'
+      });
+      if (hasAccess) window.MTLWarehouse.initBarcodes();
+    })();
+  </script>
+</body>
+</html>

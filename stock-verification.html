@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Verification | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/forms.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1>Physical Stock Verification</h1>
+            <p>Conduct cycle counts, compare physical rack counts against system quantities, and reconcile variances.</p>
+          </div>
+          <button class="btn btn-primary" id="addVerBtn"><i class="bi bi-check2-square me-1"></i> New Stock Audit</button>
+        </div>
+
+        <div class="erp-card">
+          <div class="table-toolbar">
+            <div class="table-search-wrap">
+              <i class="bi bi-search"></i>
+              <input type="text" id="verSearch" class="form-control" placeholder="Search audit ID, material, warehouse..." />
+            </div>
+            <div class="table-filters">
+              <select id="verStatusFilter" class="form-select" style="min-width:160px;">
+                <option value="">All Statuses</option>
+                <option value="Verified">Verified</option>
+                <option value="Discrepancy">Discrepancy</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Audit ID</th>
+                  <th>Warehouse</th>
+                  <th>Material</th>
+                  <th>System Qty</th>
+                  <th>Physical Qty</th>
+                  <th>Variance</th>
+                  <th>Status &amp; Remarks</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="verTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="verCountLabel">Loading...</span>
+            <span>Cycle Count &amp; Reconciliation</span>
+          </div>
+        </div>
+      </main>
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="verModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="verForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title">Record Physical Stock Count</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Warehouse</label>
+              <select class="form-select" id="verWhInput"></select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Material <span class="required-star">*</span></label>
+              <select class="form-select" id="verMatInput" required></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">System Quantity</label>
+              <input type="number" class="form-control" id="verSysQtyInput" readonly />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Physical Count <span class="required-star">*</span></label>
+              <input type="number" class="form-control" id="verPhysQtyInput" min="0" required />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Audit Remarks <span class="required-star">*</span></label>
+              <textarea class="form-control" id="verRemarksInput" rows="2" required></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Verification</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/inventory.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'Stock Verification',
+        breadcrumb: 'MTL IMS / Warehouse / Stock Verification',
+        module: 'stock-verification'
+      });
+      if (hasAccess) window.MTLInventory.initVerification();
+    })();
+  </script>
+</body>
+</html>

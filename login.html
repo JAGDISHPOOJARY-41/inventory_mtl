@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/dashboard.css" rel="stylesheet" />
+  <link href="css/forms.css" rel="stylesheet" />
+</head>
+<body class="login-page">
+  <div class="login-shell">
+    <!-- Left Enterprise Branding Panel -->
+    <div class="login-brand-panel">
+      <div>
+        <img src="assets/logo/mtl-logo.svg" alt="MTL IMS Logo" style="height:44px;" class="mb-4" />
+        <h2 class="fw-bold mb-3">MTL Inventory Management System</h2>
+        <p class="text-slate-300 opacity-75 mb-4">
+          Unified ERP workspace for Manipal Technologies Limited — covering raw material stores, procurement, QC inspections, warehouse bins, production usage, and audit compliance.
+        </p>
+        <div class="border border-secondary rounded-3 p-3 bg-dark bg-opacity-25 small">
+          <div class="fw-semibold text-white mb-2"><i class="bi bi-diagram-3 me-1 text-info"></i> End-to-End Demo Workflow</div>
+          <ol class="mb-0 ps-3 text-light opacity-75">
+            <li>Department Employee raises Material Request</li>
+            <li>Department Manager approves or rejects</li>
+            <li>Inventory Manager checks stock &amp; routes</li>
+            <li>Warehouse Issues stock OR Purchase Officer raises PO</li>
+            <li>Warehouse creates GRN &rarr; QC Officer inspects</li>
+            <li>Approved qty moves to Stock-In &rarr; Production &amp; Audit</li>
+          </ol>
+        </div>
+      </div>
+      <div class="small opacity-75 mt-4">
+        <i class="bi bi-database me-1"></i> Demo powered by persistent <code>localStorage</code> state.
+      </div>
+    </div>
+
+    <!-- Right Login Form & Role Quick-Access -->
+    <div class="login-form-panel">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h4 class="fw-bold mb-0">Sign In to MTL ERP</h4>
+          <small class="text-muted">Use credentials or select a demo role below</small>
+        </div>
+        <a href="index.html" class="btn btn-sm btn-outline-secondary">Portal Home</a>
+      </div>
+
+      <div id="loginErrorBox" class="alert alert-danger py-2 small d-none"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="loginRoleSelect">User Role <span class="required-star">*</span></label>
+          <select class="form-select" id="loginRoleSelect" required></select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="loginEmail">Corporate Email <span class="required-star">*</span></label>
+          <input type="email" class="form-control" id="loginEmail" value="admin@mtl.com" required />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="loginPassword">Password <span class="required-star">*</span></label>
+          <input type="password" class="form-control" id="loginPassword" value="mtl@2026" required minlength="4" />
+          <div class="form-text">Demo password: any 4+ characters (default pre-filled).</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to Dashboard
+        </button>
+      </form>
+
+      <div class="form-section-title mt-4">One-Click Role Demo Login (All 9 Roles)</div>
+      <div class="role-demo-grid" id="roleQuickGrid"></div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const roleSelect = document.getElementById('loginRoleSelect');
+      const emailInput = document.getElementById('loginEmail');
+      const quickGrid = document.getElementById('roleQuickGrid');
+      const errorBox = document.getElementById('loginErrorBox');
+      const db = window.MTLData.getDB();
+      const roles = window.MTLAuth.getRoleNames();
+
+      window.MTLUtils.populateSelect(roleSelect, roles, null, roles[0]);
+
+      function syncEmailForRole(roleName) {
+        const u = db.users.find(x => x.role === roleName);
+        if (u) emailInput.value = u.email;
+      }
+
+      roleSelect.addEventListener('change', () => syncEmailForRole(roleSelect.value));
+      syncEmailForRole(roleSelect.value);
+
+      quickGrid.innerHTML = roles.map(r => `
+        <button type="button" class="role-demo-btn" data-role="${window.MTLUtils.escapeHtml(r)}">
+          ${window.MTLUtils.escapeHtml(r)}
+        </button>
+      `).join('');
+
+      quickGrid.querySelectorAll('.role-demo-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const role = btn.getAttribute('data-role');
+          window.MTLAuth.loginAsRole(role);
+          window.location.href = 'dashboard.html';
+        });
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorBox.classList.add('d-none');
+        if (!window.MTLUtils.validateForm(e.target)) return;
+
+        const res = window.MTLAuth.loginWithCredentials(
+          emailInput.value,
+          document.getElementById('loginPassword').value,
+          roleSelect.value
+        );
+        if (!res.ok) {
+          errorBox.textContent = res.message;
+          errorBox.classList.remove('d-none');
+          return;
+        }
+        window.location.href = 'dashboard.html';
+      });
+    })();
+  </script>
+</body>
+</html>

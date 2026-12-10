@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category Management | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/forms.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1>Category Management</h1>
+            <p>Organize raw materials, inks, packaging, adhesives, and IT consumables into categories.</p>
+          </div>
+          <button class="btn btn-primary" id="addCatBtn"><i class="bi bi-plus-lg me-1"></i> Add Category</button>
+        </div>
+
+        <div class="erp-card">
+          <div class="table-toolbar">
+            <div class="table-search-wrap">
+              <i class="bi bi-search"></i>
+              <input type="text" id="catSearch" class="form-control" placeholder="Search category code or name..." />
+            </div>
+            <div class="table-filters">
+              <select id="catStatusFilter" class="form-select" style="min-width:150px;">
+                <option value="">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Category Name</th>
+                  <th>Description</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="catTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="catCountLabel">Loading...</span>
+            <span>Material Classification</span>
+          </div>
+        </div>
+      </main>
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="catModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="catForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="catModalTitle">Add Category</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Code <span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="catCodeInput" required />
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">Category Name <span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="catNameInput" required />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" id="catDescInput" rows="2"></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Status</label>
+              <select class="form-select" id="catStatusInput">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/materials.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'Category Management',
+        breadcrumb: 'MTL IMS / Masters / Categories',
+        module: 'categories'
+      });
+      if (hasAccess) window.MTLMasters.initCategories();
+    })();
+  </script>
+</body>
+</html>

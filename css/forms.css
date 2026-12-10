@@ -1,0 +1,74 @@
+/* ==========================================================================
+   MTL Inventory Management System - Forms & Modals Styles
+   ========================================================================== */
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mtl-navy);
+  margin-bottom: 5px;
+}
+
+.form-control,
+.form-select {
+  font-size: 13.5px;
+  border: 1px solid var(--mtl-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--mtl-text);
+  background-color: var(--mtl-surface);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--mtl-primary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+.form-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mtl-text-muted);
+  border-bottom: 1px solid var(--mtl-border);
+  padding-bottom: 6px;
+  margin: 14px 0 12px;
+}
+
+.required-star {
+  color: var(--mtl-danger);
+  margin-left: 2px;
+}
+
+.modal-header {
+  background: var(--mtl-bg);
+  border-bottom: 1px solid var(--mtl-border);
+  padding: 14px 20px;
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--mtl-navy);
+}
+
+.modal-footer {
+  background: var(--mtl-bg);
+  border-top: 1px solid var(--mtl-border);
+  padding: 12px 20px;
+}
+
+/* Barcode Label Card */
+.barcode-card {
+  border: 1px dashed var(--mtl-border);
+  border-radius: 10px;
+  padding: 16px;
+  background: #FFFFFF;
+  text-align: center;
+}
+
+.barcode-card svg {
+  max-width: 100%;
+  height: auto;
+}

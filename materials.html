@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Material Master | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/dashboard.css" rel="stylesheet" />
+  <link href="css/forms.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1>Material Master</h1>
+            <p>Central SKU catalog, stock balances, reorder thresholds, and supplier mapping.</p>
+          </div>
+          <button class="btn btn-primary" id="addMaterialBtn"><i class="bi bi-plus-lg me-1"></i> Add Material</button>
+        </div>
+
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div><div class="kpi-label">Total Materials</div><div class="kpi-value" id="matStatTotal">0</div></div>
+            <div class="kpi-icon blue"><i class="bi bi-box-seam"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div><div class="kpi-label">In Stock</div><div class="kpi-value text-success" id="matStatInStock">0</div></div>
+            <div class="kpi-icon green"><i class="bi bi-check-circle"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div><div class="kpi-label">Low Stock</div><div class="kpi-value text-warning" id="matStatLow">0</div></div>
+            <div class="kpi-icon orange"><i class="bi bi-exclamation-triangle"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div><div class="kpi-label">Out of Stock</div><div class="kpi-value text-danger" id="matStatOut">0</div></div>
+            <div class="kpi-icon red"><i class="bi bi-x-octagon"></i></div>
+          </div>
+        </section>
+
+        <div class="erp-card">
+          <div class="table-toolbar">
+            <div class="table-search-wrap">
+              <i class="bi bi-search"></i>
+              <input type="text" id="materialSearch" class="form-control" placeholder="Search SKU, material name, supplier..." />
+            </div>
+            <div class="table-filters">
+              <select id="materialCatFilter" class="form-select" style="min-width:170px;"></select>
+              <select id="materialStatusFilter" class="form-select" style="min-width:150px;">
+                <option value="">All Stock Status</option>
+                <option value="In Stock">In Stock</option>
+                <option value="Low Stock">Low Stock</option>
+                <option value="Out of Stock">Out of Stock</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Material &amp; Supplier</th>
+                  <th>Category</th>
+                  <th>Current Stock</th>
+                  <th>Reorder Level</th>
+                  <th>Unit Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="materialsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="materialsCountLabel">Loading...</span>
+            <span>Auto-computed stock status</span>
+          </div>
+        </div>
+      </main>
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="materialModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <form class="modal-content" id="materialForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="materialModalTitle">Add New Material</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">SKU Code <span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="matSkuInput" required />
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">Material Name <span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="matNameInput" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Category <span class="required-star">*</span></label>
+              <select class="form-select" id="matCatInput" required></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Unit of Measure <span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="matUnitInput" placeholder="Reams, Litres, Units, Kg" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Preferred Supplier <span class="required-star">*</span></label>
+              <select class="form-select" id="matSupInput" required></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Current Stock <span class="required-star">*</span></label>
+              <input type="number" class="form-control" id="matStockInput" min="0" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Reorder Level <span class="required-star">*</span></label>
+              <input type="number" class="form-control" id="matReorderInput" min="0" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Unit Price (₹) <span class="required-star">*</span></label>
+              <input type="number" class="form-control" id="matPriceInput" min="0" required />
+            </div>
+            <div class="col-md-5">
+              <label class="form-label">Primary Warehouse</label>
+              <select class="form-select" id="matWhInput"></select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Bin Location</label>
+              <input type="text" class="form-control" id="matBinInput" placeholder="e.g. A-04" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Expiry Date</label>
+              <input type="date" class="form-control" id="matExpiryInput" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Material</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/materials.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'Material Master',
+        breadcrumb: 'MTL IMS / Masters / Materials',
+        module: 'materials'
+      });
+      if (hasAccess) window.MTLMasters.initMaterials();
+    })();
+  </script>
+</body>
+</html>

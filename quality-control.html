@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quality Control | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/forms.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1>Quality Control Inspection</h1>
+            <p>Inspect incoming GRN batches, record approved &amp; rejected quantities, and release cleared goods to Stock-In.</p>
+          </div>
+          <a href="stock-in.html" class="btn btn-outline-primary"><i class="bi bi-box-arrow-in-down me-1"></i> Go to Stock-In</a>
+        </div>
+
+        <div class="erp-card mb-4">
+          <div class="erp-card-header">
+            <h3 class="erp-card-title"><i class="bi bi-hourglass-split text-warning me-2"></i>GRN Batches Awaiting Quality Inspection</h3>
+          </div>
+          <div class="erp-card-body" id="qcPendingQueue"></div>
+        </div>
+
+        <div class="erp-card">
+          <div class="table-toolbar">
+            <div class="table-search-wrap">
+              <i class="bi bi-search"></i>
+              <input type="text" id="qcSearch" class="form-control" placeholder="Search QC ID, GRN, material, inspector..." />
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>QC ID</th>
+                  <th>GRN Ref</th>
+                  <th>Material</th>
+                  <th>Inspected</th>
+                  <th>Approved Qty</th>
+                  <th>Rejected Qty</th>
+                  <th>Inspector</th>
+                  <th>Result &amp; Remarks</th>
+                </tr>
+              </thead>
+              <tbody id="qcTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="qcCountLabel">Loading...</span>
+            <span>QA / QC Compliance Ledger</span>
+          </div>
+        </div>
+      </main>
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="qcModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="qcForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title">Perform Quality Inspection</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">GRN ID</label>
+              <input type="text" class="form-control" id="qcGrnIdInput" readonly />
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">Material &amp; Received Qty</label>
+              <input type="text" class="form-control" id="qcMaterialLabel" readonly />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Approved Quantity <span class="required-star">*</span></label>
+              <input type="number" class="form-control" id="qcApprovedQtyInput" min="0" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Rejected Quantity</label>
+              <input type="number" class="form-control" id="qcRejectedQtyInput" min="0" readonly />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Inspection Remarks <span class="required-star">*</span></label>
+              <textarea class="form-control" id="qcRemarksInput" rows="2" placeholder="Describe GSM, viscosity, packaging integrity, or defects..." required></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Complete QC Inspection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/purchase.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'Quality Control',
+        breadcrumb: 'MTL IMS / Procurement / Quality Control',
+        module: 'quality-control'
+      });
+      if (hasAccess) window.MTLPurchase.initQC();
+    })();
+  </script>
+</body>
+</html>

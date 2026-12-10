@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wastage &amp; Returns | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/forms.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1>Wastage &amp; Material Returns</h1>
+            <p>Track production scrap/wastage and restock unused returned materials back into inventory.</p>
+          </div>
+          <button class="btn btn-primary" id="addWstBtn"><i class="bi bi-plus-lg me-1"></i> Log Wastage / Return</button>
+        </div>
+
+        <ul class="nav nav-pills mb-3 gap-2">
+          <li class="nav-item"><button class="nav-link active" type="button" data-wst-tab="">All Entries</button></li>
+          <li class="nav-item"><button class="nav-link" type="button" data-wst-tab="Wastage">Wastage Only</button></li>
+          <li class="nav-item"><button class="nav-link" type="button" data-wst-tab="Return">Material Returns</button></li>
+        </ul>
+
+        <div class="erp-card">
+          <div class="table-toolbar">
+            <div class="table-search-wrap">
+              <i class="bi bi-search"></i>
+              <input type="text" id="wstSearch" class="form-control" placeholder="Search ID, batch, material, reason..." />
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Record ID</th>
+                  <th>Type</th>
+                  <th>Batch &amp; Dept</th>
+                  <th>Material</th>
+                  <th>Qty</th>
+                  <th>Reason &amp; Reported By</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="wstTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="wstCountLabel">Loading...</span>
+            <span>Returns automatically increment store stock</span>
+          </div>
+        </div>
+      </main>
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="wastageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="wastageForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title">Log Wastage or Material Return</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Record Type <span class="required-star">*</span></label>
+              <select class="form-select" id="wstTypeInput" required>
+                <option value="Wastage">Wastage (Scrap / Calibration)</option>
+                <option value="Return">Return (Restock to Store)</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Department</label>
+              <select class="form-select" id="wstDeptInput"></select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Material <span class="required-star">*</span></label>
+              <select class="form-select" id="wstMatInput" required></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Quantity <span class="required-star">*</span></label>
+              <input type="number" class="form-control" id="wstQtyInput" min="1" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Batch Reference</label>
+              <input type="text" class="form-control" id="wstBatchInput" placeholder="e.g. BATCH-SEC-401" />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Reason / Remarks <span class="required-star">*</span></label>
+              <textarea class="form-control" id="wstReasonInput" rows="2" required></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/production.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'Wastage & Returns',
+        breadcrumb: 'MTL IMS / Production / Wastage & Returns',
+        module: 'wastage'
+      });
+      if (hasAccess) window.MTLProduction.initWastage();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48" role="img" aria-label="MTL Inventory Management System">
+  <rect x="2" y="4" width="40" height="40" rx="10" fill="#1D4ED8"/>
+  <path d="M12 32V16h4.2l5.8 9.6L27.8 16H32v16h-4v-9.6l-4.8 7.8h-2.4L16 22.4V32h-4z" fill="#FFFFFF"/>
+  <circle cx="38" cy="10" r="4.5" fill="#16A34A" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="52" y="23" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">MTL IMS</text>
+  <text x="52" y="38" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#94A3B8" letter-spacing="0.6">MANIPAL TECHNOLOGIES</text>
+</svg>

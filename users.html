@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Management | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/forms.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1>User Management</h1>
+            <p>Manage MTL employee accounts, department assignments, and 9 ERP role permissions.</p>
+          </div>
+          <button class="btn btn-primary" id="addUserBtn"><i class="bi bi-person-plus me-1"></i> Add User</button>
+        </div>
+
+        <div class="erp-card">
+          <div class="table-toolbar">
+            <div class="table-search-wrap">
+              <i class="bi bi-search"></i>
+              <input type="text" id="userSearch" class="form-control" placeholder="Search name, email, role..." />
+            </div>
+            <div class="table-filters">
+              <select id="userRoleFilter" class="form-select" style="min-width:180px;"></select>
+              <select id="userDeptFilter" class="form-select" style="min-width:160px;"></select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>User ID</th>
+                  <th>Employee</th>
+                  <th>Assigned Role</th>
+                  <th>Department</th>
+                  <th>Phone</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="usersCountLabel">Loading...</span>
+            <span>Role-Based Access Control (RBAC)</span>
+          </div>
+        </div>
+      </main>
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <!-- User Modal -->
+  <div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="userForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="userModalTitle">Add New User</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Full Name <span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="userNameInput" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Corporate Email <span class="required-star">*</span></label>
+              <input type="email" class="form-control" id="userEmailInput" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone</label>
+              <input type="text" class="form-control" id="userPhoneInput" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Role <span class="required-star">*</span></label>
+              <select class="form-select" id="userRoleInput" required></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Department <span class="required-star">*</span></label>
+              <select class="form-select" id="userDeptInput" required></select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Account Status</label>
+              <select class="form-select" id="userStatusInput">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/materials.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'User Management',
+        breadcrumb: 'MTL IMS / Masters / Users',
+        module: 'users'
+      });
+      if (hasAccess) window.MTLMasters.initUsers();
+    })();
+  </script>
+</body>
+</html>

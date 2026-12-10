@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Production Management | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/forms.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1>Production Material Consumption</h1>
+            <p>Record production batch material usage, process wastage, and surplus returns back to store.</p>
+          </div>
+          <button class="btn btn-primary" id="addProdBtn"><i class="bi bi-plus-lg me-1"></i> Record Production Batch</button>
+        </div>
+
+        <div class="erp-card">
+          <div class="table-toolbar">
+            <div class="table-search-wrap">
+              <i class="bi bi-search"></i>
+              <input type="text" id="prodSearch" class="form-control" placeholder="Search batch no, material, operator..." />
+            </div>
+            <div class="table-filters">
+              <select id="prodDeptFilter" class="form-select" style="min-width:170px;"></select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Prod ID</th>
+                  <th>Batch No</th>
+                  <th>Department</th>
+                  <th>Material</th>
+                  <th>Planned Qty</th>
+                  <th>Consumed Qty</th>
+                  <th>Wastage / Return</th>
+                  <th>Status &amp; Lead</th>
+                </tr>
+              </thead>
+              <tbody id="prodTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="prodCountLabel">Loading...</span>
+            <span>Production Floor Consumption Log</span>
+          </div>
+        </div>
+      </main>
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="prodModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <form class="modal-content" id="prodForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title">Record Production Batch Usage</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Batch Number <span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="prodBatchInput" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Department</label>
+              <select class="form-select" id="prodDeptInput"></select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Material Used <span class="required-star">*</span></label>
+              <select class="form-select" id="prodMatInput" required></select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Planned Qty <span class="required-star">*</span></label>
+              <input type="number" class="form-control" id="prodPlannedInput" min="1" required />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Consumed Qty <span class="required-star">*</span></label>
+              <input type="number" class="form-control" id="prodConsumedInput" min="1" required />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Wastage Qty</label>
+              <input type="number" class="form-control" id="prodWastageInput" min="0" value="0" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Returned Qty</label>
+              <input type="number" class="form-control" id="prodReturnedInput" min="0" value="0" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Batch Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/production.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'Production Management',
+        breadcrumb: 'MTL IMS / Production / Consumption',
+        module: 'production'
+      });
+      if (hasAccess) window.MTLProduction.initProduction();
+    })();
+  </script>
+</body>
+</html>

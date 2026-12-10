@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Alerts | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1>Stock Alerts &amp; Reorder Notifications</h1>
+            <p>Real-time alerts for Out of Stock items, Low Stock reorder thresholds, and approaching material expiries.</p>
+          </div>
+          <a href="purchase-order.html" class="btn btn-primary"><i class="bi bi-cart-plus me-1"></i> Create Purchase Order</a>
+        </div>
+
+        <div class="erp-card">
+          <div class="table-toolbar">
+            <div class="table-search-wrap">
+              <i class="bi bi-search"></i>
+              <input type="text" id="alertSearch" class="form-control" placeholder="Search material, alert type, warehouse..." />
+            </div>
+            <div class="table-filters">
+              <select id="alertSeverityFilter" class="form-select" style="min-width:160px;">
+                <option value="">All Severities</option>
+                <option value="Critical">Critical</option>
+                <option value="Low Stock">Low Stock</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>Alert Type</th>
+                  <th>Material</th>
+                  <th>Stock / Threshold</th>
+                  <th>Alert Details</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="alertsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="alertsCountLabel">Loading...</span>
+            <span>Automated Inventory Watchdog</span>
+          </div>
+        </div>
+      </main>
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/inventory.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'Stock Alerts',
+        breadcrumb: 'MTL IMS / Warehouse / Stock Alerts',
+        module: 'alerts'
+      });
+      if (hasAccess) window.MTLInventory.initAlerts();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Transfer | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/forms.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1>Inter-Warehouse Stock Transfers</h1>
+            <p>Move raw materials and packaging stock between central stores and production buffer warehouses.</p>
+          </div>
+          <button class="btn btn-primary" id="addTrfBtn"><i class="bi bi-arrow-left-right me-1"></i> New Stock Transfer</button>
+        </div>
+
+        <div class="erp-card">
+          <div class="table-toolbar">
+            <div class="table-search-wrap">
+              <i class="bi bi-search"></i>
+              <input type="text" id="trfSearch" class="form-control" placeholder="Search transfer ID, material, warehouse..." />
+            </div>
+            <div class="table-filters">
+              <select id="trfStatusFilter" class="form-select" style="min-width:160px;">
+                <option value="">All Statuses</option>
+                <option value="In Transit">In Transit</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Transfer ID</th>
+                  <th>Material</th>
+                  <th>Qty</th>
+                  <th>From Warehouse</th>
+                  <th>To Warehouse</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="trfTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="trfCountLabel">Loading...</span>
+            <span>Internal Logistics</span>
+          </div>
+        </div>
+      </main>
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="trfModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="transferForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title">Create Stock Transfer</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Material <span class="required-star">*</span></label>
+              <select class="form-select" id="trfMatInput" required></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Transfer Qty <span class="required-star">*</span></label>
+              <input type="number" class="form-control" id="trfQtyInput" min="1" required />
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">From Warehouse <span class="required-star">*</span></label>
+              <select class="form-select" id="trfFromInput" required></select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">To Warehouse <span class="required-star">*</span></label>
+              <select class="form-select" id="trfToInput" required></select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Dispatch Transfer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/warehouse.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'Stock Transfers',
+        breadcrumb: 'MTL IMS / Warehouse / Transfers',
+        module: 'transfers'
+      });
+      if (hasAccess) window.MTLWarehouse.initTransfers();
+    })();
+  </script>
+</body>
+</html>

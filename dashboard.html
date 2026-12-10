@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/dashboard.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 id="dashWelcomeTitle">Welcome</h1>
+            <p id="dashWelcomeSub">Role-based Inventory Overview</p>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="purchase-requisition.html" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i> New Material Request</a>
+            <a href="reports.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-bar-chart-line me-1"></i> Reports</a>
+          </div>
+        </div>
+
+        <!-- Role KPI Cards -->
+        <section class="kpi-grid" id="dashKpiGrid"></section>
+
+        <!-- End-to-End Live Workflow Tracker -->
+        <section class="erp-card mb-4">
+          <div class="erp-card-header">
+            <h3 class="erp-card-title"><i class="bi bi-diagram-3 text-primary me-2"></i>Live MTL Material Lifecycle Workflow</h3>
+            <span class="small text-muted">Click any stage to open its module</span>
+          </div>
+          <div class="erp-card-body">
+            <div class="workflow-stepper" id="dashWorkflowStepper"></div>
+          </div>
+        </section>
+
+        <!-- Role Quick Actions -->
+        <section class="erp-card mb-4">
+          <div class="erp-card-header">
+            <h3 class="erp-card-title"><i class="bi bi-lightning-charge text-warning me-2"></i>Role Quick Actions</h3>
+          </div>
+          <div class="erp-card-body">
+            <div class="quick-actions-grid" id="dashQuickActions"></div>
+          </div>
+        </section>
+
+        <!-- Charts Row -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-7">
+            <div class="erp-card h-100">
+              <div class="erp-card-header">
+                <h3 class="erp-card-title">Stock Quantity by Material Category</h3>
+              </div>
+              <div class="erp-card-body">
+                <div class="chart-box"><canvas id="dashStockChart" class="chart-canvas"></canvas></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="erp-card h-100">
+              <div class="erp-card-header">
+                <h3 class="erp-card-title">Inventory Stock Health</h3>
+              </div>
+              <div class="erp-card-body">
+                <div class="chart-box"><canvas id="dashHealthChart" class="chart-canvas"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Grid: Requisition Queue & Recent Audit Logs -->
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="erp-card h-100">
+              <div class="erp-card-header">
+                <h3 class="erp-card-title">Recent Material Requests Pipeline</h3>
+                <a href="purchase-requisition.html" class="btn btn-sm btn-outline-primary">View All</a>
+              </div>
+              <div class="table-responsive">
+                <table class="erp-table">
+                  <thead>
+                    <tr>
+                      <th>Req ID</th>
+                      <th>Department</th>
+                      <th>Material</th>
+                      <th>Qty</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashPendingQueueBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="erp-card h-100">
+              <div class="erp-card-header">
+                <h3 class="erp-card-title">Recent Audit Activity</h3>
+                <a href="audit-logs.html" class="btn btn-sm btn-outline-secondary">Audit Trail</a>
+              </div>
+              <div class="erp-card-body py-2" id="dashRecentAudit"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'Enterprise Dashboard',
+        breadcrumb: 'MTL IMS / Dashboard',
+        module: 'dashboard'
+      });
+      if (hasAccess) window.MTLDashboard.init();
+    })();
+  </script>
+</body>
+</html>

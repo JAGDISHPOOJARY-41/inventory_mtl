@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asset Management | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/forms.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1>Asset Management</h1>
+            <p>Track company laptops, peripherals, printing machinery, and maintenance status across departments.</p>
+          </div>
+          <button class="btn btn-primary" id="addAssetBtn"><i class="bi bi-plus-lg me-1"></i> Register Asset</button>
+        </div>
+
+        <div class="erp-card">
+          <div class="table-toolbar">
+            <div class="table-search-wrap">
+              <i class="bi bi-search"></i>
+              <input type="text" id="assetSearch" class="form-control" placeholder="Search asset tag, name, serial, assignee..." />
+            </div>
+            <div class="table-filters">
+              <select id="assetDeptFilter" class="form-select" style="min-width:160px;"></select>
+              <select id="assetStatusFilter" class="form-select" style="min-width:160px;">
+                <option value="">All Statuses</option>
+                <option value="Assigned">Assigned</option>
+                <option value="Active">Active</option>
+                <option value="Under Maintenance">Under Maintenance</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Asset Tag</th>
+                  <th>Asset &amp; Serial No</th>
+                  <th>Category</th>
+                  <th>Department</th>
+                  <th>Assigned To</th>
+                  <th>Asset Value</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="assetsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="assetsCountLabel">Loading...</span>
+            <span>Fixed &amp; IT Asset Register</span>
+          </div>
+        </div>
+      </main>
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="assetModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <form class="modal-content" id="assetForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="assetModalTitle">Register Fixed / IT Asset</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Asset Tag <span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="assetTagInput" required />
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">Asset Name <span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="assetNameInput" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Category <span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="assetCatInput" placeholder="IT Hardware / Machinery" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Serial Number <span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="assetSerialInput" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Department</label>
+              <select class="form-select" id="assetDeptInput"></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Assigned To <span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="assetAssignedInput" required />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Purchase Date</label>
+              <input type="date" class="form-control" id="assetDateInput" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Value (₹) <span class="required-star">*</span></label>
+              <input type="number" class="form-control" id="assetValueInput" min="0" required />
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">Status</label>
+              <select class="form-select" id="assetStatusInput">
+                <option value="Assigned">Assigned</option>
+                <option value="Active">Active</option>
+                <option value="Under Maintenance">Under Maintenance</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Asset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/materials.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'Asset Management',
+        breadcrumb: 'MTL IMS / Masters / Assets',
+        module: 'assets'
+      });
+      if (hasAccess) window.MTLMasters.initAssets();
+    })();
+  </script>
+</body>
+</html>

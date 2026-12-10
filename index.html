@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTL Inventory Management System | Manipal Technologies Limited</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/dashboard.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg bg-white border-bottom py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="index.html">
+        <span class="rounded-3 bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width:36px;height:36px;">M</span>
+        <span>MTL Inventory Management System</span>
+      </a>
+      <div class="d-flex gap-2">
+        <a href="login.html" class="btn btn-primary btn-sm px-3"><i class="bi bi-box-arrow-in-right me-1"></i> Enterprise Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row align-items-center g-4 mb-5">
+      <div class="col-lg-7">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-3 px-3 py-2">Manipal Technologies Limited (MTL)</span>
+        <h1 class="display-6 fw-bold text-dark mb-3">Enterprise Inventory, Procurement, Warehouse &amp; Production Control</h1>
+        <p class="lead text-muted mb-4">
+          A complete multi-role frontend ERP prototype covering material requisitions, department approvals, stock availability routing, purchase orders, GRN, quality control, warehouse stock movements, production consumption, and audit trails.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="login.html" class="btn btn-primary btn-lg px-4"><i class="bi bi-shield-lock me-2"></i>Sign In to Portal</a>
+          <button type="button" id="quickContinueBtn" class="btn btn-outline-secondary btn-lg px-4 d-none">
+            <i class="bi bi-speedometer2 me-2"></i>Resume Active Session
+          </button>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="erp-card p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-diagram-3 text-primary me-2"></i>9 Role-Based Dashboards</h5>
+          <div class="row g-2 small">
+            <div class="col-6"><div class="p-2 bg-light rounded border">1. System Administrator</div></div>
+            <div class="col-6"><div class="p-2 bg-light rounded border">2. Inventory Manager</div></div>
+            <div class="col-6"><div class="p-2 bg-light rounded border">3. Purchase Officer</div></div>
+            <div class="col-6"><div class="p-2 bg-light rounded border">4. Warehouse Officer</div></div>
+            <div class="col-6"><div class="p-2 bg-light rounded border">5. QC Officer</div></div>
+            <div class="col-6"><div class="p-2 bg-light rounded border">6. Production Officer</div></div>
+            <div class="col-6"><div class="p-2 bg-light rounded border">7. Management / Auditor</div></div>
+            <div class="col-6"><div class="p-2 bg-light rounded border">8. Department Manager</div></div>
+            <div class="col-12"><div class="p-2 bg-light rounded border">9. Department Employee</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="erp-card p-4">
+      <h5 class="fw-bold mb-3"><i class="bi bi-arrow-repeat text-primary me-2"></i>End-to-End Material Lifecycle Workflow</h5>
+      <div class="text-center">
+        <img src="assets/images/workflow-diagram.svg" alt="MTL Inventory Workflow" class="img-fluid" />
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    const active = window.MTLAuth.getCurrentUser();
+    if (active) {
+      const btn = document.getElementById('quickContinueBtn');
+      btn.classList.remove('d-none');
+      btn.textContent = 'Continue as ' + active.name + ' (' + active.role + ')';
+      btn.addEventListener('click', () => { window.location.href = 'dashboard.html'; });
+    }
+  </script>
+</body>
+</html>

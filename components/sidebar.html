@@ -1,0 +1,172 @@
+<!-- Reusable Sidebar Component (Loaded dynamically via app.js) -->
+<aside class="sidebar" id="appSidebar" aria-label="Main Navigation">
+  <div class="sidebar-brand">
+    <a href="dashboard.html" class="d-flex align-items-center gap-2 text-decoration-none">
+      <img src="assets/logo/mtl-logo.svg" alt="MTL IMS Logo" />
+    </a>
+    <button type="button" class="btn btn-sm text-light d-lg-none" id="mobileSidebarClose" aria-label="Close Sidebar">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <div class="sidebar-scroll">
+    <div class="sidebar-section-label">Overview</div>
+    <ul class="sidebar-nav">
+      <li>
+        <a class="sidebar-link" href="dashboard.html" data-page="dashboard.html" data-module="dashboard">
+          <i class="bi bi-speedometer2"></i>
+          <span class="sidebar-text">Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="alerts.html" data-page="alerts.html" data-module="alerts">
+          <i class="bi bi-bell"></i>
+          <span class="sidebar-text">Stock Alerts</span>
+          <span class="nav-badge" id="sidebarAlertCount">0</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-section-label">Administration &amp; Masters</div>
+    <ul class="sidebar-nav">
+      <li>
+        <a class="sidebar-link" href="users.html" data-page="users.html" data-module="users">
+          <i class="bi bi-people"></i>
+          <span class="sidebar-text">User Management</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="departments.html" data-page="departments.html" data-module="departments">
+          <i class="bi bi-building"></i>
+          <span class="sidebar-text">Departments</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="materials.html" data-page="materials.html" data-module="materials">
+          <i class="bi bi-box-seam"></i>
+          <span class="sidebar-text">Material Master</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="categories.html" data-page="categories.html" data-module="categories">
+          <i class="bi bi-tags"></i>
+          <span class="sidebar-text">Categories</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="suppliers.html" data-page="suppliers.html" data-module="suppliers">
+          <i class="bi bi-truck"></i>
+          <span class="sidebar-text">Suppliers</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="assets.html" data-page="assets.html" data-module="assets">
+          <i class="bi bi-pc-display"></i>
+          <span class="sidebar-text">Asset Management</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-section-label">Procurement &amp; QC</div>
+    <ul class="sidebar-nav">
+      <li>
+        <a class="sidebar-link" href="purchase-requisition.html" data-page="purchase-requisition.html" data-module="purchase-requisition">
+          <i class="bi bi-file-earmark-plus"></i>
+          <span class="sidebar-text">Material Requests</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="purchase-order.html" data-page="purchase-order.html" data-module="purchase-order">
+          <i class="bi bi-cart-check"></i>
+          <span class="sidebar-text">Purchase Orders</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="grn.html" data-page="grn.html" data-module="grn">
+          <i class="bi bi-clipboard-check"></i>
+          <span class="sidebar-text">Goods Receipt (GRN)</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="quality-control.html" data-page="quality-control.html" data-module="quality-control">
+          <i class="bi bi-shield-check"></i>
+          <span class="sidebar-text">Quality Control</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-section-label">Warehouse &amp; Stock</div>
+    <ul class="sidebar-nav">
+      <li>
+        <a class="sidebar-link" href="stock-in.html" data-page="stock-in.html" data-module="stock-in">
+          <i class="bi bi-box-arrow-in-down"></i>
+          <span class="sidebar-text">Stock-In</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="stock-out.html" data-page="stock-out.html" data-module="stock-out">
+          <i class="bi bi-box-arrow-up"></i>
+          <span class="sidebar-text">Stock-Out / Issue</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="warehouse.html" data-page="warehouse.html" data-module="warehouse">
+          <i class="bi bi-houses"></i>
+          <span class="sidebar-text">Warehouse Bins</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="transfers.html" data-page="transfers.html" data-module="transfers">
+          <i class="bi bi-arrow-left-right"></i>
+          <span class="sidebar-text">Stock Transfer</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="barcode.html" data-page="barcode.html" data-module="barcode">
+          <i class="bi bi-upc-scan"></i>
+          <span class="sidebar-text">Barcode Labels</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="stock-verification.html" data-page="stock-verification.html" data-module="stock-verification">
+          <i class="bi bi-check2-square"></i>
+          <span class="sidebar-text">Stock Verification</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-section-label">Production &amp; Analytics</div>
+    <ul class="sidebar-nav">
+      <li>
+        <a class="sidebar-link" href="production.html" data-page="production.html" data-module="production">
+          <i class="bi bi-gear-wide-connected"></i>
+          <span class="sidebar-text">Production Usage</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="wastage.html" data-page="wastage.html" data-module="wastage">
+          <i class="bi bi-recycle"></i>
+          <span class="sidebar-text">Wastage &amp; Returns</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="reports.html" data-page="reports.html" data-module="reports">
+          <i class="bi bi-bar-chart-line"></i>
+          <span class="sidebar-text">Reports &amp; Charts</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link" href="audit-logs.html" data-page="audit-logs.html" data-module="audit-logs">
+          <i class="bi bi-journal-text"></i>
+          <span class="sidebar-text">Audit Logs</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="sidebar-footer sidebar-text">
+    <div class="fw-semibold text-white">Manipal Technologies Ltd.</div>
+    <div class="small">Enterprise Inventory v1.0</div>
+  </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>

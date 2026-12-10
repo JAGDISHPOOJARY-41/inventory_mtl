@@ -1,0 +1,34 @@
+{
+  "name": "mtl-inventory-management-system",
+  "version": "1.0.0",
+  "description": "MTL Inventory Management System - Enterprise Desktop Application (Manipal Technologies Limited)",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win portable"
+  },
+  "author": "Manipal Technologies Limited (MTL)",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.mtl.inventory.system",
+    "productName": "MTL Inventory Management System",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!node_modules/.cache/**"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    }
+  }
+}

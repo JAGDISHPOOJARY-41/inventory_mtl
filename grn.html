@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goods Receipt Note (GRN) | MTL Inventory Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/forms.css" rel="stylesheet" />
+  <link href="css/tables.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebarContainer"></div>
+    <div class="main-content">
+      <div id="navbarContainer"></div>
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1>Goods Receipt Note (GRN)</h1>
+            <p>Warehouse records incoming supplier deliveries against Purchase Orders and routes them to Quality Control.</p>
+          </div>
+          <button class="btn btn-primary" id="addGrnBtn"><i class="bi bi-clipboard-plus me-1"></i> Create GRN</button>
+        </div>
+
+        <div class="erp-card mb-4">
+          <div class="erp-card-header">
+            <h3 class="erp-card-title"><i class="bi bi-truck text-primary me-2"></i>Ordered Purchase Orders Ready for Receipt</h3>
+          </div>
+          <div class="erp-card-body" id="grnPendingPOs"></div>
+        </div>
+
+        <div class="erp-card">
+          <div class="table-toolbar">
+            <div class="table-search-wrap">
+              <i class="bi bi-search"></i>
+              <input type="text" id="grnSearch" class="form-control" placeholder="Search GRN, PO, supplier, invoice..." />
+            </div>
+            <div class="table-filters">
+              <select id="grnStatusFilter" class="form-select" style="min-width:160px;">
+                <option value="">All Statuses</option>
+                <option value="Pending QC">Pending QC</option>
+                <option value="QC Completed">QC Completed</option>
+                <option value="Stocked In">Stocked In</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>GRN ID</th>
+                  <th>PO Ref</th>
+                  <th>Supplier</th>
+                  <th>Material</th>
+                  <th>Received / Ordered</th>
+                  <th>Vendor Invoice</th>
+                  <th>Status</th>
+                  <th>Next Step</th>
+                </tr>
+              </thead>
+              <tbody id="grnTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="grnCountLabel">Loading...</span>
+            <span>Warehouse Receiving Dock</span>
+          </div>
+        </div>
+      </main>
+      <div id="footerContainer"></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="grnModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="grnForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title">Record Goods Receipt (GRN)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Select Ordered Purchase Order <span class="required-star">*</span></label>
+              <select class="form-select" id="grnPoInput" required></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Received Quantity <span class="required-star">*</span></label>
+              <input type="number" class="form-control" id="grnReceivedQtyInput" min="1" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Vendor Invoice No. <span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="grnInvoiceInput" placeholder="e.g. INV-2026-901" required />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Receiving Warehouse</label>
+              <select class="form-select" id="grnWhInput"></select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Generate GRN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/purchase.js"></script>
+  <script>
+    (async function () {
+      const { hasAccess } = await window.MTLApp.initPage({
+        title: 'Goods Receipt Note (GRN)',
+        breadcrumb: 'MTL IMS / Procurement / GRN',
+        module: 'grn'
+      });
+      if (hasAccess) window.MTLPurchase.initGRN();
+    })();
+  </script>
+</body>
+</html>
